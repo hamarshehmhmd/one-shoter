@@ -2,6 +2,8 @@
 
 Governed delivery skill for AI coding agents. Use it when software work must be legally safe, decomposed into small steps, spec-first, and verified before completion.
 
+Works with **Cursor, Claude Code, Codex, OpenCode, Windsurf, Cline**, and [60+ other agents](https://github.com/vercel-labs/skills#supported-agents) via the open [Agent Skills](https://agentskills.io) format.
+
 [![skills.sh](https://skills.sh/b/hamarshehmhmd/one-shoter)](https://skills.sh/hamarshehmhmd/one-shoter)
 
 **Author:** Mohammad Hamarsheh
@@ -20,14 +22,28 @@ One Shoter guides agents through:
 
 ### One command (recommended)
 
-Uses the [Vercel Skills CLI](https://github.com/vercel-labs/skills) — the same `npx skills` flow many repos use:
+Uses the [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-# Project install (shared with the repo)
-npx skills add hamarshehmhmd/one-shoter --agent cursor -y
+# Install to all detected agents in the current project
+npx skills add hamarshehmhmd/one-shoter -y
 
-# Global install (available in all projects)
-npx skills add hamarshehmhmd/one-shoter --agent cursor -g -y
+# Install globally (available across all projects)
+npx skills add hamarshehmhmd/one-shoter -g -y
+
+# Install to every supported agent without prompts
+npx skills add hamarshehmhmd/one-shoter --all -y
+```
+
+Pick specific agents:
+
+```bash
+npx skills add hamarshehmhmd/one-shoter \
+  --agent claude-code \
+  --agent cursor \
+  --agent codex \
+  --agent windsurf \
+  -y
 ```
 
 Preview without installing:
@@ -36,28 +52,35 @@ Preview without installing:
 npx skills add hamarshehmhmd/one-shoter --list
 ```
 
-### Manual install (Cursor)
+### Manual install
 
-Copy this repository into a skill directory:
+Clone into your agent's skills directory. Common paths:
+
+| Agent | Global path | Project path |
+|-------|-------------|--------------|
+| Most agents (shared layout) | `~/.agents/skills/` | `.agents/skills/` |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
+| Codex | `~/.codex/skills/` | `.agents/skills/` |
+| Windsurf | `~/.codeium/windsurf/skills/` | `.windsurf/skills/` |
+
+Example (works for most agents):
 
 ```bash
-# Global
-git clone https://github.com/hamarshehmhmd/one-shoter.git ~/.cursor/skills/one-shoter
-
-# Or project-scoped
-git clone https://github.com/hamarshehmhmd/one-shoter.git .cursor/skills/one-shoter
+git clone https://github.com/hamarshehmhmd/one-shoter.git ~/.agents/skills/one-shoter
 ```
-
-Cursor also loads from `.agents/skills/` and `~/.agents/skills/`.
 
 ## Usage
 
-In Cursor Agent chat:
+Invoke the skill the way your agent supports skills:
 
-- Type `/one-shoter`, or
-- Mention `@one-shoter` to attach the skill as context
+| Agent | How to invoke |
+|-------|---------------|
+| Cursor | `/one-shoter` or `@one-shoter` |
+| Claude Code | `/one-shoter` |
+| Codex / OpenCode / others | Follow your agent's skill docs, or mention the skill in your prompt |
 
-Example prompts:
+Example prompts (any agent):
 
 ```text
 Use one-shoter to plan this feature before coding.
@@ -82,7 +105,7 @@ Skip it for trivial edits with no process or legal risk.
 
 ```text
 one-shoter/
-├── SKILL.md                 # Main skill instructions
+├── SKILL.md                 # Main skill instructions (agent-agnostic)
 ├── references/              # Deep-dive workflows (loaded on demand)
 ├── templates/               # PRD, license review, risk checklists
 └── CLAUDE.md                # Optional engineering policy companion
